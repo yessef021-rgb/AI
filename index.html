@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی یوسف | هوش مصنوعی</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        :root {
+            --primary: #6c5ce7;
+            --accent: #00cec9;
+            --gold: #fdcb6e;
+            --dark: #050510;
+        }
+
+        html, body { overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--dark);
+            color: white;
+            line-height: 1.8;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+            animation: fadeInUp 1s ease;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a29bfe, #00cec9, #fdcb6e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 30px rgba(0,0,0,0.9);
+        }
+
+        .section-desc {
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            color: #1a1a1a;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <header id="hero">
+        <div class="container">
+            <div class="hero-badge">🚀 آکادمی شخصی یوسف</div>
+            <h1>به دنیای <span class="gradient-text">هوش مصنوعی</span> خوش آمدی</h1>
+            <p>با ذرات نورانی، مسیر یادگیری را کشف کن. هر بخش داستانی از شکل‌ها و ایده‌هاست.</p>
+        </div>
+    </header>
+
+    <section class="content-section" data-shape="text" data-text="AI">
+        <div class="container">
+            <h2 class="section-title">هوش <span class="gradient-text">مصنوعی</span></h2>
+            <p class="section-desc">ذهن دیجیتال، ابزاری برای خلق آینده.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="book">
+        <div class="container">
+            <h2 class="section-title">کتابخانه <span class="gradient-text">دانش</span></h2>
+            <p class="section-desc">کتاب‌ها، پنجره‌ای به دنیای ناشناخته‌ها.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="brain">
+        <div class="container">
+            <h2 class="section-title">مغز <span class="gradient-text">متفکر</span></h2>
+            <p class="section-desc">هوش مصنوعی، الهام گرفته از پیچیده‌ترین ماشین جهان.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="atom">
+        <div class="container">
+            <h2 class="section-title">اتم‌های <span class="gradient-text">فناوری</span></h2>
+            <p class="section-desc">ساختارهای بنیادین دنیای دیجیتال.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="key">
+        <div class="container">
+            <h2 class="section-title">کلید <span class="gradient-text">موفقیت</span></h2>
+            <p class="section-desc">دانش، کلید باز کردن درهای آینده.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="infinity">
+        <div class="container">
+            <h2 class="section-title">دانش <span class="gradient-text">بی‌پایان</span></h2>
+            <p class="section-desc">هیچ مرزی برای یادگیری وجود ندارد.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="star">
+        <div class="container">
+            <h2 class="section-title">ستاره‌های <span class="gradient-text">خلقت</span></h2>
+            <p class="section-desc">در میان ستاره‌ها، مسیر خود را بیاب.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="heart">
+        <div class="container">
+            <h2 class="section-title">قلب <span class="gradient-text">خلاقیت</span></h2>
+            <p class="section-desc">هوش مصنوعی با عشق و احساس.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="gear">
+        <div class="container">
+            <h2 class="section-title">چرخ‌دنده‌های <span class="gradient-text">فناوری</span></h2>
+            <p class="section-desc">مکانیزم‌های پنهان دنیای دیجیتال.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="robot">
+        <div class="container">
+            <h2 class="section-title">ربات‌های <span class="gradient-text">هوشمند</span></h2>
+            <p class="section-desc">همراهان دیجیتال شما در مسیر یادگیری.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="planet">
+        <div class="container">
+            <h2 class="section-title">سیاره‌ی <span class="gradient-text">ایده‌ها</span></h2>
+            <p class="section-desc">جهانی از ایده‌های بی‌پایان.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="sparkle">
+        <div class="container">
+            <h2 class="section-title">آماده‌ای <span class="gradient-text">شروع کنی؟</span></h2>
+            <p class="section-desc">همین حالا اولین قدم را بردار و دنیای جدیدی بساز.</p>
+            <a href="#hero" class="btn btn-gold">بزن بریم! 🚀</a>
+        </div>
+    </section>
+
+    <footer data-shape="wave">
+        <div class="container">
+            <p>© ۱۴۰۳ آکادمی شخصی یوسف | طراحی شده با ❤️</p>
+        </div>
+    </footer>
+
+<script>
+(() => {
+    'use strict';
+
+    // ============================================
+    // تنظیمات
+    // ============================================
+    const CONFIG = {
+        TARGET_COUNT: 4500,          // تعداد هدف ذرات (قابل تنظیم)
+        MAX_DPR: 2,                  // حداکثر devicePixelRatio
+        MIN_SIZE: 0.5,
+        MAX_SIZE: 1.8,
+        MORPH_SPEED: 0.045,
+        DAMPING: 0.88,
+        MOUSE_RADIUS: 110,
+        MOUSE_FORCE: 2.2,
+        WAVE_AMPLITUDE: 2.5,
+        WAVE_SPEED: 0.0015,
+        REDUCED_MOTION: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    };
+
+    // ============================================
+    // ابزارها
+    // ============================================
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const TAU = Math.PI * 2;
+
+    // ============================================
+    // Canvas Setup
+    // ============================================
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+
+    let width = 0, height = 0, dpr = 1;
+    let particles = [];
+    let currentShapeName = '';
+    let currentShapeText = '';
+    let targetPositions = null; // Float32Array
+    let timeMs = 0;
+    let mouseX = null, mouseY = null;
+    let running = true;
+    let lastTimestamp = 0;
+
+    // ============================================
+    // Resize
+    // ============================================
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, CONFIG.MAX_DPR);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(CONFIG.TARGET_COUNT, Math.floor((width * height) / 380));
+
+        // اگر تعداد ذرات تغییر کرد، بازسازی
+        if (particles.length !== count) {
+            rebuildParticles(count);
+        } else {
+            // موقعیت‌ها را درون صفحه جدید نگه دار
+            for (const p of particles) {
+                p.x = Math.min(p.x, width);
+                p.y = Math.min(p.y, height);
+                p.targetX = p.x;
+                p.targetY = p.y;
+            }
+        }
+
+        // شکل فعلی را دوباره محاسبه کن
+        currentShapeName = '';
+        currentShapeText = '';
+        checkScroll(true);
+    }
+
+    function rebuildParticles(count) {
+        particles = new Array(count);
+        for (let i = 0; i < count; i++) {
+            particles[i] = {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: 0,
+                vy: 0,
+                targetX: 0,
+                targetY: 0,
+                baseSize: rand(CONFIG.MIN_SIZE, CONFIG.MAX_SIZE),
+                size: 0,
+                opacity: rand(0.35, 1),
+                phase: Math.random() * TAU,
+                speed: rand(0.8, 1.2),
+            };
+            particles[i].size = particles[i].baseSize;
+        }
+        targetPositions = new Float32Array(count * 2);
+    }
+
+    // ============================================
+    // شکل‌ها (هر تابع آرایه‌ای از {x,y} با طول count برمی‌گرداند)
+    // ============================================
+
+    function getScatterPoints(count) {
+        const pts = new Array(count);
+        for (let i = 0; i < count; i++) {
+            pts[i] = { x: Math.random() * width, y: Math.random() * height };
+        }
+        return pts;
+    }
+
+    // کش متن
+    const textCache = new Map();
+    function getTextPoints(text, count) {
+        const key = `${text}|${width}x${height}`;
+        if (textCache.has(key)) {
+            const cached = textCache.get(key);
+            // تخصیص با تکرار/برش
+            return sampleFromCache(cached, count);
+        }
+
+        const tmp = document.createElement('canvas');
+        tmp.width = width;
+        tmp.height = height;
+        const tctx = tmp.getContext('2d');
+
+        const fontSize = Math.min(width, height) * 0.42;
+        tctx.font = `900 ${fontSize}px Vazirmatn, Tahoma, sans-serif`;
+        tctx.textAlign = 'center';
+        tctx.textBaseline = 'middle';
+        tctx.fillStyle = '#fff';
+        tctx.fillText(text, width / 2, height / 2);
+
+        const data = tctx.getImageData(0, 0, width, height).data;
+        const valid = [];
+        const step = 2;
+        for (let y = 0; y < height; y += step) {
+            for (let x = 0; x < width; x += step) {
+                const a = data[(y * width + x) * 4 + 3];
+                if (a > 128) valid.push({ x, y });
+            }
+        }
+
+        if (valid.length === 0) return getScatterPoints(count);
+        textCache.set(key, valid);
+
+        // محدود کردن اندازه کش
+        if (textCache.size > 6) {
+            textCache.delete(textCache.keys().next().value);
+        }
+
+        return sampleFromCache(valid, count);
+    }
+
+    function sampleFromCache(source, count) {
+        const out = new Array(count);
+        const len = source.length;
+        for (let i = 0; i < count; i++) {
+            const p = source[(Math.random() * len) | 0];
+            out[i] = { x: p.x + rand(-1, 1), y: p.y + rand(-1, 1) };
+        }
+        return out;
+    }
+
+    // کتاب سه‌بعدی با پرسپکتیو
+    function getBookPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const w = S * 0.32;         // عرض هر صفحه
+        const h = S * 0.38;         // ارتفاع
+        const spine = S * 0.012;    // شیرازه
+        const tiltX = 0.18;         // شیب افقی
+        const tiltY = 0.22;         // شیب عمودی
+
+        for (let i = 0; i < count; i++) {
+            const r = Math.random();
+            if (r < 0.06) {
+                // شیرازه
+                pts[i] = {
+                    x: cx + rand(-spine, spine),
+                    y: cy + rand(-h / 2, h / 2),
+                };
+            } else if (r < 0.48) {
+                // صفحه راست (زاویه به سمت پایین راست)
+                const u = Math.random();     // طول صفحه
+                const v = Math.random();     // ارتفاع
+                pts[i] = {
+                    x: cx + spine + u * w + v * w * tiltX,
+                    y: cy - h / 2 + v * h + u * h * tiltY,
+                };
+            } else if (r < 0.90) {
+                // صفحه چپ
+                const u = Math.random();
+                const v = Math.random();
+                pts[i] = {
+                    x: cx - spine - u * w - v * w * tiltX,
+                    y: cy - h / 2 + v * h + u * h * tiltY,
+                };
+            } else {
+                // خطوط متن روی هر دو صفحه
+                const side = Math.random() < 0.5 ? -1 : 1;
+                const lineIndex = (Math.random() * 7) | 0;
+                const lineV = (lineIndex + 1) / 8;
+                const lineU = Math.random() * 0.75 + 0.1;
+                pts[i] = {
+                    x: cx + side * (spine + lineU * w + lineV * w * tiltX),
+                    y: cy - h / 2 + lineV * h + lineU * h * tiltY,
+                };
+            }
+        }
+        return pts;
+    }
+
+    // مغز با دو نیم‌کره و شیار مرکزی
+    function getBrainPoints(count, cx, cy) {
+        const pts = [];
+        const S = Math.min(width, height);
+        const R = S * 0.22;
+        const gap = R * 0.10;
+
+        let attempts = 0;
+        while (pts.length < count && attempts < count * 8) {
+            attempts++;
+            const side = Math.random() < 0.5 ? -1 : 1;
+
+            // نمونه‌گیری در نیم‌کره با توزیع تخم‌مرغی
+            const v = Math.random();               // 0..1 (پایین به بالا)
+            const theta = Math.random() * Math.PI; // 0..π
+
+            // شعاع افقی و عمودی
+            const rx = R * Math.sin(v * Math.PI) * 1.05;
+            const ry = R * 0.95;
+
+            let x = side * (gap + Math.cos(theta) * rx);
+            let y = (v - 0.5) * ry * 2 + Math.sin(theta) * rx * 0.15;
+
+            // چروک‌های سطح
+            const wrinkle =
+                Math.sin(theta * 8 + v * 14) * R * 0.06 +
+                Math.cos(theta * 14 - v * 9) * R * 0.04 +
+                Math.sin(theta * 22 + v * 3) * R * 0.02;
+
+            x += Math.cos(theta) * wrinkle;
+            y += Math.sin(theta) * wrinkle;
+
+            // شیار مرکزی: رد کن اگر خیلی نزدیک به وسط است
+            if (Math.abs(x) < gap * 0.9) continue;
+
+            pts.push({ x: cx + x, y: cy + y });
+        }
+
+        // پر کردن باقی‌مانده اگر کم آمد
+        while (pts.length < count) {
+            pts.push({ x: cx + rand(-R, R), y: cy + rand(-R, R) });
+        }
+        return pts;
+    }
+
+    // اتم با ۳ مدار
+    function getAtomPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const R = Math.min(width, height) * 0.26;
+        const orbits = [
+            { rx: R, ry: R * 0.38, rot: 0 },
+            { rx: R, ry: R * 0.38, rot: Math.PI / 3 },
+            { rx: R, ry: R * 0.38, rot: -Math.PI / 3 },
+        ];
+
+        for (let i = 0; i < count; i++) {
+            const o = orbits[(Math.random() * orbits.length) | 0];
+            const a = Math.random() * TAU;
+            const cosR = Math.cos(o.rot), sinR = Math.sin(o.rot);
+            const lx = Math.cos(a) * o.rx;
+            const ly = Math.sin(a) * o.ry;
+            pts[i] = {
+                x: cx + lx * cosR - ly * sinR + rand(-1.5, 1.5),
+                y: cy + lx * sinR + ly * cosR + rand(-1.5, 1.5),
+            };
+        }
+        return pts;
+    }
+
+    // کلید با دندانه
+    function getKeyPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const headR = S * 0.10;
+        const shaftLen = S * 0.28;
+        const shaftHalf = S * 0.018;
+
+        for (let i = 0; i < count; i++) {
+            const r = Math.random();
+            if (r < 0.30) {
+                // سر کلید (دایره با سوراخ)
+                const a = Math.random() * TAU;
+                const rad = headR * (0.55 + Math.random() * 0.45);
+                pts[i] = {
+                    x: cx - shaftLen / 2 - headR * 0.4 + Math.cos(a) * rad,
+                    y: cy + Math.sin(a) * rad,
+                };
+            } else if (r < 0.72) {
+                // میله
+                pts[i] = {
+                    x: cx - shaftLen / 2 + Math.random() * shaftLen,
+                    y: cy + rand(-shaftHalf, shaftHalf),
+                };
+            } else {
+                // دندانه‌ها
+                const toothCount = 5;
+                const toothH = S * 0.05;
+                const toothW = S * 0.014;
+                const tIndex = (Math.random() * toothCount) | 0;
+                const tX = cx + shaftLen * 0.1 + tIndex * (shaftLen * 0.16);
+                const dir = tIndex % 2 === 0 ? 1 : -1;
+                pts[i] = {
+                    x: tX + rand(-toothW / 2, toothW / 2),
+                    y: cy + dir * (shaftHalf + Math.random() * toothH),
+                };
+            }
+        }
+        return pts;
+    }
+
+    // بینهایت
+    function getInfinityPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const s = S * 0.20;
+        for (let i = 0; i < count; i++) {
+            const t = Math.random() * TAU;
+            const denom = 1 + Math.sin(t) * Math.sin(t);
+            pts[i] = {
+                x: cx + (s * Math.cos(t)) / denom + rand(-1.5, 1.5),
+                y: cy + (s * Math.sin(t) * Math.cos(t)) / denom + rand(-1.5, 1.5),
+            };
+        }
+        return pts;
+    }
+
+    // ستاره پنج‌پر
+    function getStarPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const outer = S * 0.26;
+        const inner = outer * 0.42;
+        const spikes = 5;
+
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const spikeAngle = TAU / spikes;
+            const idx = Math.floor(a / spikeAngle);
+            const local = (a - idx * spikeAngle) / spikeAngle;
+            const maxR = local < 0.5
+                ? inner + (outer - inner) * (local * 2)
+                : outer - (outer - inner) * ((local - 0.5) * 2);
+            const r = Math.sqrt(Math.random()) * maxR;
+            pts[i] = {
+                x: cx + Math.cos(a - Math.PI / 2) * r,
+                y: cy + Math.sin(a - Math.PI / 2) * r,
+            };
+        }
+        return pts;
+    }
+
+    // قلب
+    function getHeartPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const scale = S * 0.014;
+
+        for (let i = 0; i < count; i++) {
+            // سطح داخلی + لبه
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const fill = Math.sqrt(Math.random());
+            pts[i] = {
+                x: cx + x * scale * fill,
+                y: cy + y * scale * fill,
+            };
+        }
+        return pts;
+    }
+
+    // چرخ‌دنده
+    function getGearPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const outer = S * 0.22;
+        const inner = outer * 0.78;
+        const teeth = 12;
+        const toothDepth = (outer - inner) / outer;
+
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            // تابع دندانه با موج مربعی نرم
+            const toothPhase = (a * teeth / TAU) % 1;
+            let rFactor;
+            if (toothPhase < 0.5) {
+                rFactor = 1;
+            } else if (toothPhase < 0.6) {
+                rFactor = 1 - (toothPhase - 0.5) / 0.1 * toothDepth;
+            } else if (toothPhase < 0.9) {
+                rFactor = inner / outer;
+            } else {
+                rFactor = inner / outer + (toothPhase - 0.9) / 0.1 * toothDepth;
+            }
+            const r = outer * rFactor;
+            pts[i] = {
+                x: cx + Math.cos(a) * r,
+                y: cy + Math.sin(a) * r,
+            };
+        }
+        return pts;
+    }
+
+    // ربات با بدن گرد و آنتن و چشم
+    function getRobotPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const headR = S * 0.13;
+        const bodyW = S * 0.22;
+        const bodyH = S * 0.22;
+        const headY = cy - S * 0.20;
+        const bodyY = cy + S * 0.06;
+
+        for (let i = 0; i < count; i++) {
+            const r = Math.random();
+
+            if (r < 0.30) {
+                // سر
+                const a = Math.random() * TAU;
+                const rad = headR * Math.sqrt(Math.random());
+                pts[i] = { x: cx + Math.cos(a) * rad, y: headY + Math.sin(a) * rad };
+            } else if (r < 0.35) {
+                // چشم چپ
+                const a = Math.random() * TAU;
+                const rad = headR * 0.18 * Math.sqrt(Math.random());
+                pts[i] = { x: cx - headR * 0.38 + Math.cos(a) * rad, y: headY - headR * 0.15 + Math.sin(a) * rad };
+            } else if (r < 0.40) {
+                // چشم راست
+                const a = Math.random() * TAU;
+                const rad = headR * 0.18 * Math.sqrt(Math.random());
+                pts[i] = { x: cx + headR * 0.38 + Math.cos(a) * rad, y: headY - headR * 0.15 + Math.sin(a) * rad };
+            } else if (r < 0.44) {
+                // دهان
+                const t = Math.random();
+                const mx = cx - headR * 0.4 + t * headR * 0.8;
+                pts[i] = { x: mx, y: headY + headR * 0.4 + rand(-1, 1) };
+            } else if (r < 0.47) {
+                // آنتن
+                const t = Math.random();
+                pts[i] = {
+                    x: cx + rand(-S * 0.005, S * 0.005),
+                    y: headY - headR - t * S * 0.10,
+                };
+            } else if (r < 0.50) {
+                // توپ آنتن
+                const a = Math.random() * TAU;
+                const rad = S * 0.018 * Math.sqrt(Math.random());
+                pts[i] = {
+                    x: cx + Math.cos(a) * rad,
+                    y: headY - headR - S * 0.10 + Math.sin(a) * rad,
+                };
+            } else if (r < 0.75) {
+                // بدن (بیضی)
+                const a = Math.random() * TAU;
+                const rad = Math.sqrt(Math.random());
+                pts[i] = {
+                    x: cx + Math.cos(a) * bodyW * 0.6 * rad,
+                    y: bodyY + Math.sin(a) * bodyH * 0.7 * rad,
+                };
+            } else if (r < 0.87) {
+                // دست چپ
+                const t = Math.random();
+                const shoulderX = cx - bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.1;
+                pts[i] = {
+                    x: shoulderX - Math.sin(angle) * S * 0.10 * t - S * 0.02,
+                    y: shoulderY + Math.cos(angle) * S * 0.10 * t,
+                };
+            } else {
+                // دست راست
+                const t = Math.random();
+                const shoulderX = cx + bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.1;
+                pts[i] = {
+                    x: shoulderX + Math.sin(angle) * S * 0.10 * t + S * 0.02,
+                    y: shoulderY + Math.cos(angle) * S * 0.10 * t,
+                };
+            }
+        }
+        return pts;
+    }
+
+    // سیاره با حلقه
+    function getPlanetPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const R = S * 0.18;
+        const ringRx = R * 1.9;
+        const ringRy = R * 0.45;
+
+        for (let i = 0; i < count; i++) {
+            if (Math.random() < 0.72) {
+                // سیاره
+                const a = Math.random() * TAU;
+                const r = R * Math.sqrt(Math.random());
+                pts[i] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+            } else {
+                // حلقه (با پرسپکتیو)
+                const a = Math.random() * TAU;
+                const wobble = 1 + Math.sin(a * 3) * 0.04;
+                pts[i] = {
+                    x: cx + Math.cos(a) * ringRx * wobble,
+                    y: cy + Math.sin(a) * ringRy * wobble,
+                };
+            }
+        }
+        return pts;
+    }
+
+    // موج (برای فوتر)
+    function getWavePoints(count, cx, cy) {
+        const pts = new Array(count);
+        const w = width * 0.9;
+        const amp = 20;
+        for (let i = 0; i < count; i++) {
+            const t = Math.random();
+            const x = cx - w / 2 + t * w;
+            const y = cy + Math.sin(t * Math.PI * 6) * amp + rand(-3, 3);
+            pts[i] = { x, y };
+        }
+        return pts;
+    }
+
+    // دایره (برای هدر)
+    function getCirclePoints(count, cx, cy) {
+        const pts = new Array(count);
+        const R = Math.min(width, height) * 0.26;
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const r = R * Math.sqrt(Math.random());
+            pts[i] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        }
+        return pts;
+    }
+
+    // ============================================
+    // تخصیص مرتب (برای مورفینگ نرم)
+    // ============================================
+    function assignSorted(points) {
+        // نقاط هدف را بر اساس زاویه و شعاع مرتب کن
+        const cx = width / 2, cy = height / 2;
+        const sortedPoints = points.slice().sort((a, b) => {
+            const aa = Math.atan2(a.y - cy, a.x - cx);
+            const ab = Math.atan2(b.y - cy, b.x - cx);
+            if (aa !== ab) return aa - ab;
+            const da = (a.x - cx) ** 2 + (a.y - cy) ** 2;
+            const db = (b.x - cx) ** 2 + (b.y - cy) ** 2;
+            return da - db;
+        });
+
+        // ذرات را هم بر اساس همان زاویه/شعاع نسبت به مرکز مرتب کن
+        const indexed = particles.map((p, i) => ({ i, p }));
+        indexed.sort((A, B) => {
+            const aa = Math.atan2(A.p.y - cy, A.p.x - cx);
+            const ab = Math.atan2(B.p.y - cy, B.p.x - cx);
+            if (aa !== ab) return aa - ab;
+            const da = (A.p.x - cx) ** 2 + (A.p.y - cy) ** 2;
+            const db = (B.p.x - cx) ** 2 + (B.p.y - cy) ** 2;
+            return da - db;
+        });
+
+        // تخصیص
+        for (let k = 0; k < indexed.length; k++) {
+            const p = indexed[k].p;
+            const target = sortedPoints[Math.min(k, sortedPoints.length - 1)];
+            targetPositions[k * 2] = target.x;
+            targetPositions[k * 2 + 1] = target.y;
+        }
+
+        // در پایان، هر ذره را به موقعیت هدفش نگاشت کن
+        // (چون targetPositions بر اساس ایندکس اصلی particle ذخیره نشده)
+        // برای سادگی، مجدداً به همان ایندکس اصلی برمی‌گردانیم:
+        for (let k = 0; k < indexed.length; k++) {
+            const origIdx = indexed[k].i;
+            particles[origIdx].targetX = sortedPoints[Math.min(k, sortedPoints.length - 1)].x;
+            particles[origIdx].targetY = sortedPoints[Math.min(k, sortedPoints.length - 1)].y;
+        }
+    }
+
+    // ============================================
+    // تغییر شکل
+    // ============================================
+    function updateTargetShape(shapeName, text) {
+        if (shapeName === currentShapeName && text === currentShapeText) return;
+        currentShapeName = shapeName;
+        currentShapeText = text || '';
+
+        const count = particles.length;
+        const cx = width / 2;
+        const cy = height / 2;
+        let pts;
+
+        switch (shapeName) {
+            case 'text':       pts = getTextPoints(text || 'AI', count); break;
+            case 'book':       pts = getBookPoints(count, cx, cy); break;
+            case 'brain':      pts = getBrainPoints(count, cx, cy); break;
+            case 'atom':       pts = getAtomPoints(count, cx, cy); break;
+            case 'key':        pts = getKeyPoints(count, cx, cy); break;
+            case 'infinity':   pts = getInfinityPoints(count, cx, cy); break;
+            case 'star':       pts = getStarPoints(count, cx, cy); break;
+            case 'heart':      pts = getHeartPoints(count, cx, cy); break;
+            case 'gear':       pts = getGearPoints(count, cx, cy); break;
+            case 'robot':      pts = getRobotPoints(count, cx, cy); break;
+            case 'planet':     pts = getPlanetPoints(count, cx, cy); break;
+            case 'wave':       pts = getWavePoints(count, cx, cy + height * 0.0); break;
+            case 'circle':     pts = getCirclePoints(count, cx, cy); break;
+            case 'scatter':
+            default:           pts = getScatterPoints(count); break;
+        }
+
+        assignSorted(pts);
+    }
+
+    // ============================================
+    // حلقه‌ی انیمیشن
+    // ============================================
+    function animate(ts) {
+        if (!running) return;
+
+        if (lastTimestamp === 0) lastTimestamp = ts;
+        const dt = Math.min((ts - lastTimestamp) / 16.667, 3); // نرمال‌سازی به 60fps
+        lastTimestamp = ts;
+        timeMs += dt * 16.667;
+
+        // محو کردن ملایم
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(5, 5, 16, 0.35)';
+        ctx.fillRect(0, 0, width, height);
+
+        // کشیدن ذرات
+        const waveAmp = CONFIG.REDUCED_MOTION ? 0 : CONFIG.WAVE_AMPLITUDE;
+        const waveSpeed = CONFIG.WAVE_SPEED;
+        const morphSpeed = CONFIG.MORPH_SPEED * (CONFIG.REDUCED_MOTION ? 3 : 1);
+        const damping = CONFIG.DAMPING;
+        const mouseR = CONFIG.MOUSE_RADIUS;
+        const mouseForce = CONFIG.MOUSE_FORCE;
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            const waveX = Math.sin(timeMs * waveSpeed + p.phase) * waveAmp;
+            const waveY = Math.cos(timeMs * waveSpeed * 1.3 + p.phase) * waveAmp;
+
+            const tx = p.targetX + waveX;
+            const ty = p.targetY + waveY;
+
+            const dx = tx - p.x;
+            const dy = ty - p.y;
+
+            p.vx += dx * morphSpeed;
+            p.vy += dy * morphSpeed;
+            p.vx *= damping;
+            p.vy *= damping;
+
+            // دافعه‌ی موس
+            if (mouseX !== null) {
+                const mdx = p.x - mouseX;
+                const mdy = p.y - mouseY;
+                const md2 = mdx * mdx + mdy * mdy;
+                if (md2 < mouseR * mouseR && md2 > 0.01) {
+                    const md = Math.sqrt(md2);
+                    const force = (1 - md / mouseR) * mouseForce;
+                    p.vx += (mdx / md) * force;
+                    p.vy += (mdy / md) * force;
+                }
+            }
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            // اندازه بر اساس سرعت
+            const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            p.size = p.baseSize + Math.min(speed * 0.35, 0.9);
+
+            // رسم
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, TAU);
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+    }
+
+    // ============================================
+    // اسکرول
+    // ============================================
+    const sections = document.querySelectorAll('.content-section');
+    const hero = document.getElementById('hero');
+    const footer = document.querySelector('footer');
+    const allShapes = [hero, ...sections, footer].filter(Boolean);
+
+    let ticking = false;
+    let lastActiveName = '';
+
+    function checkScroll(force = false) {
+        const mid = window.innerHeight / 2;
+        let activeEl = null;
+        let minDist = Infinity;
+
+        for (const el of allShapes) {
+            const r = el.getBoundingClientRect();
+            const center = r.top + r.height / 2;
+            const d = Math.abs(center - mid);
+            if (d < minDist) {
+                minDist = d;
+                activeEl = el;
+            }
+        }
+
+        let activeShape = 'scatter';
+        let activeText = '';
+
+        if (activeEl === hero) {
+            activeShape = 'circle';
+        } else if (activeEl === footer) {
+            activeShape = 'wave';
+        } else if (activeEl) {
+            activeShape = activeEl.dataset.shape || 'scatter';
+            activeText = activeEl.dataset.text || '';
+        }
+
+        const key = activeShape + '|' + activeText;
+        if (force || key !== lastActiveName) {
+            lastActiveName = key;
+            updateTargetShape(activeShape, activeText);
+        }
+
+        // progress bar
+        const scrollY = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            checkScroll();
+            ticking = false;
+        });
+    }
+
+    // ============================================
+    // ورودی موس و لمس
+    // ============================================
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        mouseX = null;
+        mouseY = null;
+    });
+
+    document.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+        mouseX = null;
+        mouseY = null;
+    });
+
+    // ============================================
+    // شروع
+    // ============================================
+    async function start() {
+        // اطمینان از لود فونت برای رندر صحیح متن
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (_) {}
+        }
+
+        resize();
+
+        // اولین شکل: circle با محاسبه‌ی فوری
+        checkScroll(true);
+
+        requestAnimationFrame(animate);
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // resize با debounce
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 150);
+        });
+
+        // صفحه مخفی شد، متوقف کن
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                running = false;
+            } else if (!running) {
+                running = true;
+                lastTimestamp = 0;
+                requestAnimationFrame(animate);
+            }
+        });
+    }
+
+    start();
+})();
+</script>
+</body>
+</html>
